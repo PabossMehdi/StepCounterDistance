@@ -1,0 +1,34 @@
+name: Android CI Build
+
+on:
+  push:
+    branches: [ "main", "master" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Code download karna
+        uses: actions/checkout@v4
+
+      - name: Java 17 setup karna
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Gradle setup karna
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Permission dena
+        run: chmod +x gradlew
+
+      - name: Debug APK banana
+        run: ./gradlew assembleDebug
+
+      - name: Tayyar APK save karna
+        uses: actions/upload-artifact@v4
+        with:
+          name: my-first-ci-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
