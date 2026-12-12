@@ -24,6 +24,9 @@ jobs:
       - name: Permission dena
         run: chmod +x gradlew
 
+      - name: Unit Tests chalana
+        run: ./gradlew test
+
       - name: Debug APK banana
         run: ./gradlew assembleDebug
 
