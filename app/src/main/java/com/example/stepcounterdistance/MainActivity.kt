@@ -84,7 +84,7 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
     private fun stopTracking() {
         sensorManager.unregisterListener(this)
         isTracking = false
-        btnToggle.text = "Start Tracking"
+        btnToggle.text = "Start Tracking with Pabo App"
     }
 
     override fun onSensorChanged(event: SensorEvent?) {
